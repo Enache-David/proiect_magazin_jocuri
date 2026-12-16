@@ -1,0 +1,32 @@
+{% extends "aplicatie_magazin_jocuri/baza.html" %}
+
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/index.css" %}">
+{% endblock %}
+
+{% block tab_title %}{{block.super}}Acasă{% endblock %}
+
+{% block content %}
+<div class='right'></div>
+<main class='center'>
+    <section id="prezentare">
+        <h1>BOARDGAMES UNIVERSE</h1>
+        <img src="{% static "imagini/banner.png" %}" alt="">
+        <p>Bun venit! Găsește jocul potrivit pentru orice grup! Poți căuta după categorie, vârstă recomandată, număr de jucători sau durată. Spor la căutare!</p>
+    </section>
+    <section id="categorii">
+        <h2>Categorii</h2>
+        <div class="categorii">
+            {% for categorie in categorii %}
+                <a href="{% url 'categorie' categorie.id%}" class="categorie">{{categorie.nume}}</a>
+            {% endfor %}
+        </div>
+    </section>
+    <section id="orar">
+        <h2>Orar</h2>
+        <p>Luni - Duminică: 10:00 - 20:00</p>
+    </section>
+</main>
+<div class='left'></div>
+{% endblock %}

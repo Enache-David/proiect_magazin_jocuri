@@ -1,0 +1,70 @@
+{% load static %}
+
+<!DOCTYPE html>
+<link rel="icon" type="image/x-icon" href="{% static "icons/favicon2.png" %}">
+<link rel="stylesheet" href="{% static "css/baza.css" %}">
+{% block css %}{% endblock %}
+{% url 'index' as index %}
+{% url 'produse' as produse %}
+{% url 'despre' as despre %}
+{% url 'contact' as contact %}
+{% url 'cos' as cos %}
+{% url 'istoric' as istoric %}
+{% url 'info' as info %}
+<html lang="ro">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>{% block tab_title %}BGU - {% endblock %}</title>
+</head>
+<body>
+<div class="container">
+    <header>
+        <nav>
+            <ul class="menu">
+                <li class="dropdown">
+                    <a class="dropbtn logo" href="{{index}}"><b>BGU</b></a>
+                </li>
+                <li class="dropdown">
+                    <a class="dropbtn" href="{{index}}">Acasă</a>
+                    <div class="dropdown-content">
+                        <a href="{{index}}#prezentare">Prezentare</a>
+                        <a href="{{index}}#categorii">Categorii</a>
+                        <a href="{{index}}#orar">Orar</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a class="dropbtn" href="{{produse}}">Jocuri</a>
+                    <div class="dropdown-content">
+                        <a href="{{produse}}">Toate jocurile</a>
+                        <a href="{{index}}#categorii">Categorii</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a class="dropbtn" href="{{despre}}">Despre</a>
+                </li>
+                <li class="dropdown contact">
+                    <a class="dropbtn" href="{{contact}}">Contact</a>
+                </li>
+                <li class="dropdown cos">
+                    <a class="dropbtn" href="{{cos}}">Coș</a>
+                </li>
+                <li class="dropdown istoric">
+                    <a class="dropbtn" href="{{istoric}}">Istoric</a>
+                </li>
+                <li class="dropdown info">
+                    <a class="dropbtn" href="{{info}}">Informații</a>
+                </li>
+
+            </ul>
+        </nav>
+    </header>
+    {% block content %}{% endblock %}
+    <footer>
+        <div>© Copyright {{an_infiintare}} {{nume_firma}}</div>
+        <div>Telefon: {{telefon}}</div>
+        <div>Email: {{email}}</div>
+        <div>Adresă: {{adresa}}, {{oras}}</div>
+    </footer>
+</div>
+</body>
+</html>

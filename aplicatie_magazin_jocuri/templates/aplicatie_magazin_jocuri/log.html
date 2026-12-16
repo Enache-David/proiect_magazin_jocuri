@@ -1,0 +1,19 @@
+{% extends "aplicatie_magazin_jocuri/baza.html" %}
+{% block tab_title %}{{block.super}}Log{% endblock %}
+
+{% block content %}
+<div class='right'></div>
+<main class='center'>
+    <h1>Log</h1>
+    <div>
+        {% for accesare in accesari %}
+            <div>{{accesare.id}}</div>
+            <div>{{accesare.ip_client}}</div>
+            <div>{{accesare.parametri}}</div>
+            <div>{{accesare.data}}</div>
+            <div>{{accesare.request}}</div>
+        {% endfor %}
+    </div>
+</main>
+<div class='left'></div>
+{% endblock %}

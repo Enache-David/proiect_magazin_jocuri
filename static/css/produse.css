@@ -1,0 +1,3 @@
+.container {
+    grid-template-columns: 3fr 10fr 1fr;
+}

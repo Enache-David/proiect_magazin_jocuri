@@ -1,0 +1,17 @@
+{% extends "aplicatie_magazin_jocuri/baza.html" %}
+
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/baza.css" %}">
+{% endblock %}
+
+{% block tab_title %}{{block.super}}Mesaj trimis!{% endblock %}
+
+{% block content %}
+<div class='right'></div>
+<main class='center'>
+    <h2>Mesaj trimis!</h2>
+    <p>Mesajul a fost trimis.</p>
+</main>
+<div class='left'></div>
+{% endblock %}

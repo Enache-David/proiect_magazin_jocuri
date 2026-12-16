@@ -1,0 +1,18 @@
+{% extends "aplicatie_magazin_jocuri/baza.html" %}
+{% block tab_title %}{{block.super}}Informații despre server{% endblock %}
+
+{% block content %}
+<div class='right'></div>
+<main class='center'>
+    <h1>Informații despre server</h1>
+    <div>
+        <h2>Data și ora</h2>
+        <p>{{timp}}</p>
+        <p>parametri = {{parametri}}</p>
+        <p>url = {{url}}</p>
+        <p>pagina = {{pagina}}</p>
+        <p>{{permission}}</p>
+    </div>
+</main>
+<div class='left'></div>
+{% endblock %}

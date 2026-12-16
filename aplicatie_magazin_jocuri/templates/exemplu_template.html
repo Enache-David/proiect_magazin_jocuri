@@ -1,0 +1,22 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+        <title>{{titlu_tab}}</title>
+    </head>
+    <body>
+        <h1>{{titlu_articol}}</h1>
+        <p>{{continut_articol}}</p>
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="mesaj-{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <p>{{date}}</p>
+
+    </body>
+</html>

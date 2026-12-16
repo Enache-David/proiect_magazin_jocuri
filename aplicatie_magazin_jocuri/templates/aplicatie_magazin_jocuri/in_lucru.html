@@ -1,0 +1,17 @@
+{% extends "aplicatie_magazin_jocuri/baza.html" %}
+
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/baza.css" %}">
+{% endblock %}
+
+{% block tab_title %}{{block.super}}În lucru{% endblock %}
+
+{% block content %}
+<div class='right'></div>
+<main class='center'>
+    <h2>În lucru</h2>
+    <p>Această pagină este în lucru.</p>
+</main>
+<div class='left'></div>
+{% endblock %}

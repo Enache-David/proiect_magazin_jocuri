@@ -1,0 +1,29 @@
+{% extends "aplicatie_magazin_jocuri/baza.html" %}
+
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/despre.css" %}">
+{% endblock %}
+
+{% block tab_title %}{{block.super}}Despre{% endblock %}
+
+{% block content %}
+<div class='right'></div>
+<main class='center'>
+    <h2>Despre</h2>
+    <section class="poveste">
+        <img src="{% static "imagini/banner.png" %}" alt="">
+        <div>
+            <h3>Povestea noastră</h3>
+            <p>Boardgames Universe a apărut din pasiunea pe care o avem pentru jocurile de societate. Vrem să aducem oamenii mai aproape de jocurile pe care și le doresc.</p>
+        </div>
+    </section>
+    <section class="jocuri">
+        <div>
+            <h3>Jocurile noastre preferate</h3>
+            <p>Ne plac multe jocuri, dar preferatele noastre sunt: Catan, Nume de cod, Decrypto și Bohnanza.</p>
+        </div>
+    </section>
+</main>
+<div class='left'></div>
+{% endblock %}

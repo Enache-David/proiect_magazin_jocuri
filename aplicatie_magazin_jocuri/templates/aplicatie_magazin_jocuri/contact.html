@@ -1,0 +1,21 @@
+{% extends "aplicatie_magazin_jocuri/baza.html" %}
+
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/baza.css" %}">
+{% endblock %}
+
+{% block tab_title %}{{block.super}}Contact{% endblock %}
+
+{% block content %}
+<div class='right'></div>
+<main class='center'>
+    <h2>Contact</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Trimite</button>
+    </form>
+</main>
+<div class='left'></div>
+{% endblock %}
