@@ -7,6 +7,13 @@ from .models import Categorie
 from .models import Brand
 from .models import CompaniePartenera
 from .models import Premiu
+
+def marcheaza_abstracta(modeladmin, request, queryset):
+    queryset.update(abstracta=True)
+    
+def marcheaza_nonabstracta(modeladmin, request, queryset):
+    queryset.update(abstracta=False)
+    
 # Register your models here.
 
 class AmbalajAdmin(admin.ModelAdmin):
@@ -43,6 +50,7 @@ class CategorieAdmin(admin.ModelAdmin):
     ordering = ['nume']
     search_fields = ['nume', 'descriere']
     search_help_text = 'Caută după nume sau descriere'
+    actions = [marcheaza_abstracta, marcheaza_nonabstracta]
 
 class BrandAdmin(admin.ModelAdmin):
     list_display = ['nume', 'descriere', 'data_infiintare', 'sigla']
@@ -54,6 +62,7 @@ class PremiuAdmin(admin.ModelAdmin):
     search_fields = ['nume', 'an']
     search_help_text = 'Caută după nume sau an'
     
+    
 admin.site.register(Ambalaj, AmbalajAdmin)
 admin.site.register(Joc, JocAdmin)
 admin.site.register(Categorie, CategorieAdmin)
@@ -62,3 +71,6 @@ admin.site.register(CompaniePartenera)
 admin.site.register(Premiu, PremiuAdmin)
 
 admin.site.site_header = 'Panou de administrare site'
+admin.site.site_title = 'BGU - Administrare'
+admin.site.index_title = 'Bine ai venit în panoul de administrare'
+admin.site.site_url = '/aplicatie_magazin_jocuri'

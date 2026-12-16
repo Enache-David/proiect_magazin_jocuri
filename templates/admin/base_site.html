@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block extrahead %}
+{{ block.super }}
+<style>
+    :root {
+        --primary: #ff0000;
+        --secondary: #3e34ff;
+        --primary-fg: #ffffff;
+        --body-bg: #161355;
+        --breadcrumbs-bg: #3028d4;
+        --selected-row: #2b24ae;
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<style>
+    img {
+        height: 40px;
+    }
+</style>
+<img src="{% static "icons/logo.png" %}" alt="">
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">{{ site_header }}</a>
+</h1>
+{% endblock %}
