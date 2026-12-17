@@ -1,0 +1,22 @@
+{% extends "aplicatie_magazin_jocuri/baza.html" %}
+
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/baza.css" %}">
+{% endblock %}
+
+{% block tab_title %}{{block.super}}Accesare{% endblock %}
+
+{% block content %}
+<div class='right'></div>
+<main class='center'>
+    <h2>Accesare {{accesare.id}}</h2>
+    {% if lista_parametri %}
+        <p>{{accesare.lista_parametri}}</p>
+    {% endif %}
+    <p>{{accesare.calculeaza_data}}</p>
+    <p>{{accesare.string_url}}</p>
+    <p>{{accesare.pagina}}</p>
+</main>
+<div class='left'></div>
+{% endblock %}

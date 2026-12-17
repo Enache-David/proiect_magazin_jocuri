@@ -1,24 +1,59 @@
 {% extends "aplicatie_magazin_jocuri/baza.html" %}
 {% block tab_title %}{{block.super}}Log{% endblock %}
 
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/log.css" %}">
+{% endblock %}
+
 {% block content %}
 <div class='right'></div>
 <main class='center'>
     <h1>Log</h1>
     <div>
         {% if eroare_non_int %}
-            <div>Eroare: parametrul "ultimele" trebuie să fie un număr întreg.</div>
+            <p>Eroare: parametrul "ultimele" trebuie să fie un număr întreg.</p>
         {% else %}
+            {% if tabel_param %}
+                    <table>
+                        <tr>
+                            {% for coloana in header %}
+                                <th>{{coloana}}</th>
+                            {% endfor %}
+                        </tr>
+                        {% for rand in tabel_afisat %}
+                            <tr>
+                                {% for coloana in rand %}
+                                    <td>{{coloana}}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </table>
+                {% endif %}
+            <p>Pagina cea mai accesată: {{max_pagina}}</p>
+            <div>Pagina cea mai puțin accesată: {{min_pagina}}</div>
+            <div>
+                <p>Număr parametri: {{nr_parametri}}</p>
+                {% if parametri %}
+                    <p>Parametri: {{parametri}}</p>
+                {% endif %}
+            </div>
             {% if accesari_param %}
-                <div>Număr total accesări: {{nr_accesari}}</div>
+                <p>Număr total accesări: {{nr_accesari}}</p>
             {% endif %}
-            {% for accesare in accesari %}
-                <div>{{accesare.id}}</div>
-                <div>{{accesare.request}}</div>
+            {% for accesare in accesari_afisate %}
+                <div>ID accesare: {{accesare.id}}</div>
+                <div>Cerere: {{accesare.request}}</div>
+                {% if detalii %}
+                    <ul>
+                        <li>{{accesare.calculeaza_doar_data}}</li>
+                        <li>{{accesare.calculeaza_timpul}}</li>
+                    </ul>
+                {% endif %}
             {% endfor %}
         {% endif %}
         {% if eroare_index %}
-            <div>Eroare: există doar {{nr_accesari}} accesări din {{ultimele}} accesări cerute.</div>
+            <p>Eroare: există doar {{nr_accesari}} accesări din {{ultimele}} accesări cerute.</p>
         {% endif %}
     </div>
 </main>

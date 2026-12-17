@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, re_path
 from . import views
 
 urlpatterns = [
@@ -17,4 +17,5 @@ urlpatterns = [
     path('contact', views.contact, name='contact'),
     path('mesaj_trimis', views.mesaj_trimis, name='mesaj_trimis'),
     path('log', views.log, name='log'),
+    re_path(r'^accesare(\d)/$', views.accesare, name='accesare'),
 ]

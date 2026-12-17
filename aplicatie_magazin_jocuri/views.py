@@ -33,6 +33,12 @@ class Accesare:
             return self.data.strftime('%X').title()
         else: 
             return self.data.strftime(format).title()
+        
+    def calculeaza_doar_data(self):
+        return self.data.strftime('%x').title()
+    
+    def calculeaza_timpul(self):
+        return self.data.strftime('%X').title()
     
     def string_url(self):
         return self.request.build_absolute_uri()
@@ -51,6 +57,11 @@ class Accesare:
                    lista_parametri: {self.lista_parametri()}'''
                    
 accesari = []
+
+def gaseste_accesare(id):
+    for accesare in accesari:
+        if accesare.id == int(id):
+            return accesare
 
 from weasyprint import HTML
 from django.template.loader import render_to_string
@@ -97,24 +108,24 @@ def cos(request):
     return render(request, TEMPLATE_ROOT + 'in_lucru.html')
 
 def istoric(request):
-    return render(request, TEMPLATE_ROOT + 'in_lucru.html')
+    return render(request, TEMPLATE_ROOT + 'istoric.html')
 
 def contact(request):
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():  
-            # nume = form.cleaned_data['nume']
-            # prenume = form.cleaned_data['prenume']
-            # cnp = form.cleaned_data['cnp']
-            # data_nasterii = form.cleaned_data['data_nasterii']
-            # email = form.cleaned_data['email']
-            # confirmare_email = form.cleaned_data['confirmare_email']
-            # telefon = form.cleaned_data['telefon']
-            # tip_mesaj = form.cleaned_data['tip_mesaj']
-            # subiect = form.cleaned_data['subiect']
+            nume = form.cleaned_data['nume']
+            prenume = form.cleaned_data['prenume']
+            cnp = form.cleaned_data['cnp']
+            data_nasterii = form.cleaned_data['data_nasterii']
+            email = form.cleaned_data['email']
+            confirmare_email = form.cleaned_data['confirmare_email']
+            telefon = form.cleaned_data['telefon']
+            tip_mesaj = form.cleaned_data['tip_mesaj']
+            subiect = form.cleaned_data['subiect']
             mesaj = form.cleaned_data['mesaj']
-            # gdpr = form.cleaned_data['gdpr']
-            # cod_cerere = form.cleaned_data['cod_cerere']
+            gdpr = form.cleaned_data['gdpr']
+            cod_cerere = form.cleaned_data['cod_cerere']
             return redirect('mesaj_trimis')
     else:
         form = ContactForm()
@@ -160,56 +171,154 @@ def info(request):
 def log(request):
     a = Accesare('', request, request.GET)
     accesari.append(a)
+    nr_total_accesari = len(accesari)
     
     ultimele = request.GET.get('ultimele')
     accesari_param = request.GET.get('accesari')
     iduri = request.GET.getlist('iduri')
     dubluri = request.GET.get('dubluri', False)
+    detalii = request.GET.get('detalii', False)
+    tabel_param = request.GET.get('tabel')
+    
+    if a.lista_parametri():
+        parametri = [i[0] for i in a.lista_parametri()]
+        nr_parametri = len(parametri)
+    else:
+        parametri = None
+        nr_parametri = 0
     
     if accesari_param != 'nr':
         accesari_param = None
     
-    accesari_template = accesari[:]
+    accesari_afisate = accesari[:]
     eroare_non_int = False
     eroare_index = False
-    nr_accesari = len(accesari)
     
     if ultimele != None:
         try:
             ultimele = int(ultimele)
-            accesari_template = []
+            accesari_afisate = []
             for i in range(1, ultimele + 1):
-                accesari_template.append(accesari[-i])
+                accesari_afisate.append(accesari[-i])
                 print(accesari[-i])
         except ValueError:
             eroare_non_int = True
         except IndexError:
             eroare_index = True
-            
-    # for id in iduri:
-    #     for accesare in accesari:
-    #         if accesare.id == id:
-
-        
-    # iduri, timpi, cereri = [], [], []
     
-    # for accesare in accesari:
-    #     iduri.append(accesare.id)
-    #     timpi.append(accesare.calculeaza_data())
-    #     cereri.append(accesare.request)
+    if iduri != []:
+        temp = []
+        for i in iduri:
+            temp = temp + i.split(',')
+        iduri = temp[:]
+        
+        if not dubluri:
+            temp = []
+            [temp.append(id) for id in iduri if id not in temp]
+            iduri = temp[:]
+        
+        temp = []
+        for id in iduri:
+            for accesare in accesari:
+                if accesare.id == int(id):
+                    temp.append(accesare)
+        accesari_afisate = temp[:]
+        
+    if tabel_param:
+        id_tabel = 'id'
+        parametri_tabel = 'parametri'
+        data_tabel = 'data'
+        url_tabel = 'url'
+        pagina_tabel = 'pagina'
+                    
+        header = [id_tabel, parametri_tabel, data_tabel, url_tabel, pagina_tabel]
+        
+        print(header)
+        
+        tabel_param = tabel_param.split(',')
+        print(tabel_param)
+    
+        if tabel_param[0] != 'tot':
+            temp = header[:]
+            for coloana in header:
+                if coloana not in tabel_param:
+                    temp.remove(coloana)
+        
+            header = temp[:]
+            
+        print(header)
+        
+        tabel_accesari = []
+        for accesare in accesari:
+            tabel_accesari.append({
+                id_tabel: accesare.id,
+                parametri_tabel: accesare.lista_parametri(),
+                data_tabel: accesare.calculeaza_data(),
+                url_tabel: accesare.string_url(),
+                pagina_tabel: accesare.pagina(),
+            })
+    
+        tabel_afisat = []
+        for accesare in tabel_accesari:
+            rand = []
+            for coloana in header:
+                rand.append(accesare[coloana])
+            tabel_afisat.append(rand)
+            
+        print(tabel_afisat)
+    else:
+        header, tabel_afisat = None, None
+        
+    frecvente = {}
+    pagini = ['/', '/info', '/log']
+    for pagina in pagini:
+        frecvente[pagina] = 0
+    
+    for accesare in accesari:
+        frecvente[accesare.pagina()] += 1
+        
+    print(list(frecvente.keys()))
+    print(list(frecvente.values()))
+        
+    max_accesare = 0
+    min_accesare = frecvente[accesari[0].pagina()]
+    min_pagina = accesari[0].pagina()
+    for pagina in pagini:
+        frecventa = frecvente[pagina]
+        if frecventa > max_accesare:
+            max_accesare = frecventa
+            max_pagina = pagina
+        elif frecventa < min_accesare:
+            min_accesare = frecventa
+            min_pagina = pagina
     
     return render(request, TEMPLATE_ROOT + 'log.html',
                   {
-                    #   'parametri': parametri,
-                    #   'iduri': iduri,
-                    #   'timpi': timpi,
-                    #   'cereri': cereri,
-                    'accesari': accesari_template,
-                    'nr_accesari': nr_accesari,
+                    'parametri': parametri,
+                    'nr_parametri': nr_parametri,
+                    'accesari_afisate': accesari_afisate,
+                    'header': header,
+                    'tabel_afisat': tabel_afisat,
+                    'max_pagina': max_pagina,
+                    'min_pagina': min_pagina,
+                    'nr_accesari': nr_total_accesari,
                     'ultimele': ultimele,
+                    'detalii': detalii,
                     'accesari_param': accesari_param,
+                    'tabel_param': tabel_param,
                     'eroare_non_int': eroare_non_int,
                     'eroare_index': eroare_index,
+                  })
+    
+def accesare(request, id):
+    accesare = gaseste_accesare(id)
+    print('++++++++++++')
+    print(accesare)
+    print(id)
+    
+    return render(request, TEMPLATE_ROOT + 'accesare.html',
+                  {
+                      'accesare': accesare
                   })
     
 from django.contrib import messages

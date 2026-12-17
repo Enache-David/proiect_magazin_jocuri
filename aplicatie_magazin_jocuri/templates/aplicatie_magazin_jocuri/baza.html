@@ -4,6 +4,7 @@
 <link rel="icon" type="image/x-icon" href="{% static "icons/favicon2.png" %}">
 <link rel="stylesheet" href="{% static "css/baza.css" %}">
 {% block css %}{% endblock %}
+
 {% url 'index' as index %}
 {% url 'produse' as produse %}
 {% url 'despre' as despre %}
@@ -11,6 +12,8 @@
 {% url 'cos' as cos %}
 {% url 'istoric' as istoric %}
 {% url 'info' as info %}
+{% url 'log' as log %}
+
 <html lang="ro">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -53,6 +56,10 @@
                 </li>
                 <li class="dropdown info">
                     <a class="dropbtn" href="{{info}}">Informații</a>
+                    <div class="dropdown-content">
+                        <a href="{{info}}">Informații server</a>
+                        <a href="{{log}}">Log</a>
+                    </div>
                 </li>
 
             </ul>

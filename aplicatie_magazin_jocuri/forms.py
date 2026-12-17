@@ -53,22 +53,22 @@ class ContactForm(forms.Form):
         CERERE = 4, 'Cerere'
         PROGRAMARE = 5, 'Programare'
         
-    # nume = forms.CharField(max_length=10, label='Nume')
-    # prenume = forms.CharField(max_length=30, label='Prenume', help_text='Prenumele pot fi separate prin spațiu sau liniuță', required=False)
-    # cnp = forms.CharField(min_length=13, max_length=13, label='CNP', required=False)
-    # data_nasterii = forms.DateField(
-    #     widget=forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
-    #     input_formats=["%Y-%m-%d"],
-    #     label='Data nașterii')
-    # email = forms.EmailField(label='E-mail')
-    # confirmare_email = forms.EmailField(label='Confirmare e-mail')
-    # telefon = forms.CharField(max_length=10, help_text='07...', label='Telefon', required=False)
-    # tip_mesaj = forms.ChoiceField(label='Tip mesaj', choices=TipMesajChoices.choices, initial=TipMesajChoices.NESELECTAT)
-    # subiect = forms.CharField(max_length=100)
-    # minim_zile_asteptare = forms.IntegerField(min_value=0, label='Pentru review-uri/cereri minimul de zile de asteptare trebuie setat de la 4 incolo iar pentru cereri/intrebari de la 2 incolo. Maximul e 30.')
+    nume = forms.CharField(max_length=10, label='Nume')
+    prenume = forms.CharField(max_length=30, label='Prenume', help_text='Prenumele pot fi separate prin spațiu sau liniuță', required=False)
+    cnp = forms.CharField(min_length=13, max_length=13, label='CNP', required=False)
+    data_nasterii = forms.DateField(
+        widget=forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
+        input_formats=["%Y-%m-%d"],
+        label='Data nașterii')
+    email = forms.EmailField(label='E-mail')
+    confirmare_email = forms.EmailField(label='Confirmare e-mail')
+    telefon = forms.CharField(max_length=10, help_text='07...', label='Telefon', required=False)
+    tip_mesaj = forms.ChoiceField(label='Tip mesaj', choices=TipMesajChoices.choices, initial=TipMesajChoices.NESELECTAT)
+    subiect = forms.CharField(max_length=100)
+    minim_zile_asteptare = forms.IntegerField(min_value=0, label='Pentru review-uri/cereri minimul de zile de asteptare trebuie setat de la 4 incolo iar pentru cereri/intrebari de la 2 incolo. Maximul e 30.')
     mesaj = forms.CharField(widget=forms.Textarea, label='Mesaj (vă rugăm să vă semnați)')
-    # gdpr = forms.BooleanField(initial=False)
-    # cod_cerere = forms.CharField(widget=forms.HiddenInput, initial=generare_cod())
+    gdpr = forms.BooleanField(initial=False)
+    cod_cerere = forms.CharField(widget=forms.HiddenInput, initial=generare_cod())
     
     def clean_data_nasterii(self):
         data_nasterii = self.cleaned_data.get('data_nasterii')
@@ -124,8 +124,6 @@ class ContactForm(forms.Form):
             
         cuvinte = re.findall(r'[a-zA-Z0-9]+', mesaj)
         nr_cuvinte = len(cuvinte)
-        # print(cuvinte)
-        # print(nr_cuvinte)
         
         lungime_maxima = 0
         

@@ -1,0 +1,36 @@
+{% extends "aplicatie_magazin_jocuri/baza.html" %}
+
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/istoric.css" %}">
+{% endblock %}
+
+{% block tab_title %}{{block.super}}Despre{% endblock %}
+
+{% block content %}
+<div class='right'></div>
+<main class='center'>
+    <h2>Istoric</h2>
+    <section class="istoric">
+        <div>
+            <h3>2023</h3>
+            <p>Ne-am gândit cum ar fi să avem un magazin cu jocuri de societate. Ne-am spus ideile și am discutat în jurul unei mese de la cafenea.</p>
+
+            <h3>2024</h3>
+            <p>Am decis să vedem ce ar însemna să deschidem un magazin. Am început să facem un plan.</p>
+
+            <h3>2025 - Aprilie</h3>
+            <p>Planul era gata. Am înțeles ce avem de făcut. Mai trebuia doar să luăm hotărârea de a începe.</p>
+
+            <h3>2025 - Iulie</h3>
+            <p>Am hotărât. Ne-am strâns economiile și am început procedura de înființare a companiei.</p>
+
+            <h3>2026 - Martie</h3>
+            <p>Am terminat înființarea companiei și am început aprovizionarea.</p>
+
+            <h3>Acum</h3>
+            <p>Suntem în plină activitate. De când am făcut prima vânzare și până acum am ajuns la o mulțime de oameni. Ne bucurăm că am făcut parte din viețile lor și îi așteptăm din nou cu drag.</p>
+        </div>
+</main>
+<div class='left'></div>
+{% endblock %}
