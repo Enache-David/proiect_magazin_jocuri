@@ -49,6 +49,8 @@ class Accesare:
                    pagina: {self.pagina()} \n
                    data: {self.calculeaza_data()} \n
                    lista_parametri: {self.lista_parametri()}'''
+                   
+accesari = []
 
 from weasyprint import HTML
 from django.template.loader import render_to_string
@@ -68,6 +70,7 @@ def fisier_pdf():
 
 def index(request):
     a = Accesare('', request)
+    accesari.append(a)
     # fisier_pdf()
     categorii = Categorie.objects.all()
     return render(request, TEMPLATE_ROOT + 'index.html',
@@ -100,10 +103,18 @@ def contact(request):
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():  
-            nume = form.cleaned_data['nume']
-            email = form.cleaned_data['email']
+            # nume = form.cleaned_data['nume']
+            # prenume = form.cleaned_data['prenume']
+            # cnp = form.cleaned_data['cnp']
+            # data_nasterii = form.cleaned_data['data_nasterii']
+            # email = form.cleaned_data['email']
+            # confirmare_email = form.cleaned_data['confirmare_email']
+            # telefon = form.cleaned_data['telefon']
+            # tip_mesaj = form.cleaned_data['tip_mesaj']
+            # subiect = form.cleaned_data['subiect']
             mesaj = form.cleaned_data['mesaj']
-            print(nume)
+            # gdpr = form.cleaned_data['gdpr']
+            # cod_cerere = form.cleaned_data['cod_cerere']
             return redirect('mesaj_trimis')
     else:
         form = ContactForm()
@@ -115,7 +126,7 @@ def mesaj_trimis(request):
 def info(request):
     # a = request.GET.get('data') # request.GET = dictionar cu parametrii din url
     a = Accesare('', request, request.GET)
-    a = request.accesari[-1]
+    accesari.append(a)
     parametri = a.lista_parametri()
     data_param = request.GET.get('data')
     # url = request.build_absolute_uri()
@@ -148,9 +159,57 @@ def info(request):
 
 def log(request):
     a = Accesare('', request, request.GET)
+    accesari.append(a)
+    
+    ultimele = request.GET.get('ultimele')
+    accesari_param = request.GET.get('accesari')
+    iduri = request.GET.getlist('iduri')
+    dubluri = request.GET.get('dubluri', False)
+    
+    if accesari_param != 'nr':
+        accesari_param = None
+    
+    accesari_template = accesari[:]
+    eroare_non_int = False
+    eroare_index = False
+    nr_accesari = len(accesari)
+    
+    if ultimele != None:
+        try:
+            ultimele = int(ultimele)
+            accesari_template = []
+            for i in range(1, ultimele + 1):
+                accesari_template.append(accesari[-i])
+                print(accesari[-i])
+        except ValueError:
+            eroare_non_int = True
+        except IndexError:
+            eroare_index = True
+            
+    # for id in iduri:
+    #     for accesare in accesari:
+    #         if accesare.id == id:
+
+        
+    # iduri, timpi, cereri = [], [], []
+    
+    # for accesare in accesari:
+    #     iduri.append(accesare.id)
+    #     timpi.append(accesare.calculeaza_data())
+    #     cereri.append(accesare.request)
+    
     return render(request, TEMPLATE_ROOT + 'log.html',
                   {
-                      'accesare': a
+                    #   'parametri': parametri,
+                    #   'iduri': iduri,
+                    #   'timpi': timpi,
+                    #   'cereri': cereri,
+                    'accesari': accesari_template,
+                    'nr_accesari': nr_accesari,
+                    'ultimele': ultimele,
+                    'accesari_param': accesari_param,
+                    'eroare_non_int': eroare_non_int,
+                    'eroare_index': eroare_index,
                   })
     
 from django.contrib import messages

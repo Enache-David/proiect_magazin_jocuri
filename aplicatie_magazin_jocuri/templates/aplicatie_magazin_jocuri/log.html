@@ -6,13 +6,20 @@
 <main class='center'>
     <h1>Log</h1>
     <div>
-        {% for accesare in accesari %}
-            <div>{{accesare.id}}</div>
-            <div>{{accesare.ip_client}}</div>
-            <div>{{accesare.parametri}}</div>
-            <div>{{accesare.data}}</div>
-            <div>{{accesare.request}}</div>
-        {% endfor %}
+        {% if eroare_non_int %}
+            <div>Eroare: parametrul "ultimele" trebuie să fie un număr întreg.</div>
+        {% else %}
+            {% if accesari_param %}
+                <div>Număr total accesări: {{nr_accesari}}</div>
+            {% endif %}
+            {% for accesare in accesari %}
+                <div>{{accesare.id}}</div>
+                <div>{{accesare.request}}</div>
+            {% endfor %}
+        {% endif %}
+        {% if eroare_index %}
+            <div>Eroare: există doar {{nr_accesari}} accesări din {{ultimele}} accesări cerute.</div>
+        {% endif %}
     </div>
 </main>
 <div class='left'></div>

@@ -43,8 +43,8 @@ class Categorie(models.Model):
         ]
         
     class AbstractaChoices(models.IntegerChoices):
-        DA = True, "Da"
-        NU = False, "Nu"
+        DA = True, 'Da'
+        NU = False, 'Nu'
         
     nume = models.CharField(
         max_length=200,
